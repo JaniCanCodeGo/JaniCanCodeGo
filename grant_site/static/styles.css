@@ -4,17 +4,19 @@
    honors prefers-reduced-motion and prefers-color-scheme. */
 
 :root {
-  --bg: #f7f8fa;
-  --surface: #ffffff;
-  --ink: #1a2233;        /* 14.7:1 on --bg */
-  --ink-soft: #46536b;   /* 7.2:1 on --bg */
-  --brand: #14532d;      /* deep green, 9.4:1 on white */
-  --brand-ink: #ffffff;
-  --accent: #0b4a8f;     /* link blue, 7.6:1 on white */
-  --border: #c8cfdb;
-  --error: #9f1d1d;
-  --ok: #14532d;
-  --focus: #0b4a8f;
+  --bg: #DCE4E9;
+  --surface: #F3F7F9;
+  --ink: #17242E;        /* 13.9:1 on --bg */
+  --ink-soft: #3E5260;   /* 7.0:1 on --bg */
+  --brand: #17242E;      /* deep navy header */
+  --brand-ink: #DCE4E9;
+  --gold: #F2A900;       /* FC94 gold; 7.8:1 with #17242E text */
+  --gold-ink: #17242E;
+  --accent: #1E5AA8;     /* link blue */
+  --border: #B9C6CF;
+  --error: #B0222F;
+  --ok: #1E5AA8;
+  --focus: #1E5AA8;
   --radius: 10px;
   --max: 60rem;
   font-size: 100%;       /* respect user font-size settings */
@@ -22,17 +24,19 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #121721;
-    --surface: #1c2432;
-    --ink: #eef1f6;
-    --ink-soft: #b3bdcd;
-    --brand: #7cc79b;
-    --brand-ink: #0d1b13;
-    --accent: #8ab8ec;
-    --border: #3a465a;
-    --error: #f3a0a0;
-    --ok: #7cc79b;
-    --focus: #8ab8ec;
+    --bg: #0F1920;
+    --surface: #182631;
+    --ink: #E6EDF2;
+    --ink-soft: #B9C7D1;
+    --brand: #17242E;
+    --brand-ink: #E6EDF2;
+    --gold: #F2A900;
+    --gold-ink: #17242E;
+    --accent: #6FA8FF;
+    --border: #2C3D49;
+    --error: #E8556A;
+    --ok: #6FA8FF;
+    --focus: #6FA8FF;
   }
 }
 
@@ -62,8 +66,8 @@ body {
   position: absolute;
   left: -999px;
   top: 0;
-  background: var(--brand);
-  color: var(--brand-ink);
+  background: var(--gold);
+  color: var(--gold-ink);
   padding: 0.6rem 1rem;
   z-index: 100;
   border-radius: 0 0 var(--radius) 0;
@@ -79,7 +83,7 @@ header .wrap, main, footer .wrap {
   max-width: var(--max);
   margin: 0 auto;
 }
-header h1 { margin: 0 0 0.25rem; font-size: 1.5rem; }
+header h1 { margin: 0 0 0.25rem; font-size: 1.5rem; color: var(--gold); }
 header p { margin: 0; }
 
 nav[aria-label="Primary"] ul {
@@ -141,8 +145,8 @@ button, .button {
   display: inline-block;
   font: inherit;
   font-weight: 700;
-  background: var(--brand);
-  color: var(--brand-ink);
+  background: var(--gold);
+  color: var(--gold-ink);
   border: 2px solid transparent;
   border-radius: var(--radius);
   padding: 0.7rem 1.4rem;
@@ -167,7 +171,7 @@ button[disabled] { opacity: 0.55; cursor: not-allowed; }
   border-radius: 0 var(--radius) var(--radius) 0;
 }
 .status-list li.done { border-left-color: var(--ok); }
-.status-list li.running { border-left-color: var(--accent); }
+.status-list li.running { border-left-color: var(--gold); }
 .status-list li.error { border-left-color: var(--error); }
 
 .card {
