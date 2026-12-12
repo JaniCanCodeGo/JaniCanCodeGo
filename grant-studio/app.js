@@ -265,6 +265,14 @@
       li.appendChild(a); ul.appendChild(li);
     }
     tmCard.appendChild(ul);
+    const clinicP = document.createElement("p");
+    clinicP.textContent = "Want a supervised attorney to review and file this for free? ";
+    const clinicA = document.createElement("a");
+    clinicA.href = "trademark-help.html";
+    clinicA.textContent = "Howard University’s trademark clinic and other USPTO-certified law school clinics";
+    clinicP.appendChild(clinicA);
+    clinicP.appendChild(document.createTextNode(" take small-business clients nationwide at no charge."));
+    tmCard.appendChild(clinicP);
     resultsDiv.appendChild(tmCard);
 
     announce("Agent run complete. " + docs.length + " documents are ready below.");
