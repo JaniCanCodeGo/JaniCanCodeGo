@@ -11,8 +11,17 @@
   <a class="skip-link" href="#main">Skip to main content</a>
   <header role="banner">
     <div class="wrap">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Browser edition · runs entirely on your device</p>
       <h1>Grant Writing Studio</h1>
-      <p>One agent run: EIN → business plan &amp; prospectus → budget → readiness → trademark → grant narrative &amp; RFP response. Everything runs in your browser; nothing you type is sent to any server.</p>
+      <p class="lede">One agent run takes your organization from a name to a complete, downloadable grant package: EIN, business plan and prospectus, budget, readiness checklist, trademark packet, grant narrative, and RFP response. Nothing you type is sent to any server.</p>
+      <ol class="pipeline" aria-label="Agent pipeline">
+        <li><span class="n" aria-hidden="true">1</span>EIN</li>
+        <li><span class="n" aria-hidden="true">2</span>Plan &amp; forecast</li>
+        <li><span class="n" aria-hidden="true">3</span>Budget</li>
+        <li><span class="n" aria-hidden="true">4</span>Readiness</li>
+        <li><span class="n" aria-hidden="true">5</span>Trademark</li>
+        <li><span class="n" aria-hidden="true">6</span>Narrative &amp; RFP</li>
+      </ol>
       <nav aria-label="Primary">
         <ul>
           <li><a href="index.html" aria-current="page">Grant Agent</a></li>
@@ -26,7 +35,7 @@
 
   <main id="main">
     <h2>Start a grant application run</h2>
-    <p>Fill in what you know — every field except the organization name is optional. When you press the button, the agent looks up your EIN (and prepares an IRS SS-4 application if none exists), researches documented pain points led by your local data, builds a three-year forecast including merchandise, produces a line-item budget with justification, checks your application readiness, runs a trademark knockout analysis with a USPTO TEAS packet, and writes the business plan, prospectus, grant narrative, and (if you paste an RFP) a question-by-question funder response — all downloadable for Word.</p>
+    <p class="intro">Fill in what you know — every field except the organization name is optional. When you press the button, the agent looks up your EIN (and prepares an IRS SS-4 application if none exists), researches documented pain points led by your local data, builds a three-year forecast including merchandise, produces a line-item budget with justification, checks your application readiness, runs a trademark knockout analysis with a USPTO TEAS packet, and writes the business plan, prospectus, grant narrative, and (if you paste an RFP) a question-by-question funder response — all downloadable for Word.</p>
 
     <div id="form-error" role="alert"></div>
 
@@ -204,11 +213,13 @@
     <section aria-labelledby="progress-h" hidden id="progress-section">
       <h2 id="progress-h">Agent progress</h2>
       <div role="status" aria-live="polite" id="live-status"></div>
+      <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
       <ul class="status-list" id="steps"></ul>
     </section>
 
     <section aria-labelledby="results-h" hidden id="results-section">
       <h2 id="results-h">Results — your documents</h2>
+      <div id="dashboard" aria-label="Run summary charts"></div>
       <div id="results"></div>
     </section>
   </main>
@@ -225,6 +236,7 @@
   </footer>
 
   <script src="engine.js"></script>
+  <script src="charts.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

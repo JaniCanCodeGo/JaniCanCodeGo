@@ -15,11 +15,16 @@
   const num = id => { const v = val(id); return v === "" ? null : Number(v); };
 
   function announce(msg) { liveStatus.textContent = msg; }
+  const TOTAL_STEPS = 6;
+  const pause = ms => new Promise(r => setTimeout(r, ms));
   function step(label, detail) {
     const li = document.createElement("li");
     li.className = "done";
     li.textContent = label + " — Complete" + (detail ? ": " + detail : "");
     stepsList.appendChild(li);
+    const fill = $("progress-fill");
+    if (fill) fill.style.width = Math.min(100, Math.round(stepsList.children.length / TOTAL_STEPS * 100)) + "%";
+    return pause(220); // let each step register visually
   }
 
   /* ---- document download helpers ---- */
@@ -143,6 +148,8 @@
     }
     runBtn.disabled = true;
     stepsList.innerHTML = "";
+    if ($("progress-fill")) $("progress-fill").style.width = "0%";
+    if ($("dashboard")) $("dashboard").innerHTML = "";
     resultsDiv.innerHTML = "";
     resultsSection.hidden = true;
     progressSection.hidden = false;
@@ -156,7 +163,7 @@
 
     // 1. EIN
     const einResult = await Engine.lookupEin(orgName, val("state"), val("ein"));
-    step("EIN lookup / application prep", einResult.found
+    await step("EIN lookup / application prep", einResult.found
       ? "EIN " + einResult.ein
       : einResult.unavailable
         ? "Automated search not available in the browser — enter your EIN manually or use the SS-4 document prepared below"
@@ -174,7 +181,7 @@
       merch_price: num("merch_price") ?? undefined,
       merch_unit_cost: num("merch_unit_cost") ?? undefined,
     });
-    step("Research & 3-year forecast",
+    await step("Research & 3-year forecast",
       pains.painpoints.length + " documented pain points; forecast built from printed assumptions");
 
     // 3. Budget
@@ -184,17 +191,17 @@
     }
     const budget = Engine.buildBudget(fc.assumptions.grant_target, items,
       num("fringe_pct"), num("indirect_pct"), num("match_amount"));
-    step("Line-item budget & justification", "totals " + "$" + Math.round(budget.total).toLocaleString());
+    await step("Line-item budget & justification", "totals " + "$" + Math.round(budget.total).toLocaleString());
 
     // 4. Readiness
     const have = Array.from(document.querySelectorAll("#have_items input:checked")).map(cb => cb.value);
     const readiness = Engine.assessReadiness(einResult, have);
-    step("Registrations & attachments readiness", readiness.ready + "/" + readiness.total + " in place");
+    await step("Registrations & attachments readiness", readiness.ready + "/" + readiness.total + " in place");
 
     // 5. Trademark
     const mark = val("trademark_name") || orgName;
     const tm = Engine.searchTrademark(mark, val("merchandise") + " " + val("programs"));
-    step("Trademark knockout & TEAS packet", tm.variants.length + " variants; classes " + tm.classes.join(", "));
+    await step("Trademark knockout & TEAS packet", tm.variants.length + " variants; classes " + tm.classes.join(", "));
 
     // 6. Documents
     const plan = Engine.buildBusinessPlan(org, pains, fc, tm);
@@ -227,9 +234,9 @@
         capacity: grantSec["Organizational Capacity"],
         sustainability: grantSec["Sustainability"],
       }, val("funder_name")));
-      step("RFP question-by-question response", parsed.questions.length + " funder questions answered");
+      await step("RFP question-by-question response", parsed.questions.length + " funder questions answered");
     }
-    step("Documents generated", docs.length + " documents ready to download");
+    await step("Documents generated", docs.length + " documents ready to download");
 
     // Render results
     resultsSection.hidden = false;
@@ -243,6 +250,10 @@
       addPara(c, einResult.matches.map(m => `${m.ein} — ${m.name} (${m.city}, ${m.state})`).join("  |  "));
       addPara(c, "If one of these is your organization, enter that EIN in the form and run again.");
       resultsDiv.appendChild(c);
+    }
+    if (typeof Charts !== "undefined" && $("dashboard")) {
+      try { Charts.render($("dashboard"), { fc, budget, readiness, docCount: docs.length }); }
+      catch (e) { console.error("dashboard", e); }
     }
     for (const d of docs) resultsDiv.appendChild(docCard(d));
     const tmCard = card("Confirm the trademark manually");
