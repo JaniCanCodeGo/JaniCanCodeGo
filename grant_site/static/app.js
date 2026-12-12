@@ -349,6 +349,13 @@
           [c.id, c.wcag, c.status, c.detail])));
     }
 
+    const dash = document.getElementById("dashboard");
+    if (dash && typeof Charts !== "undefined" && result.forecast && result.budget && result.readiness) {
+      try {
+        Charts.render(dash, { fc: result.forecast, budget: result.budget,
+          readiness: result.readiness, docCount: (result.files || []).length });
+      } catch (e) { console.error("dashboard", e); }
+    }
     for (const el of [dl, readyCard, budgetCard, rfpCard, einCard, tmCard,
                       siteCard]) {
       if (el) resultsDiv.appendChild(el);

@@ -11,8 +11,18 @@
   <a class="skip-link" href="#main">Skip to main content</a>
   <header role="banner">
     <div class="wrap">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Server edition · agent runs on the host</p>
       <h1>Grant Writing Studio</h1>
-      <p>One agent run: website review → EIN → business plan &amp; prospectus → trademark → grant narrative.</p>
+      <p class="lede">One agent run takes your organization from a name to a complete, downloadable grant package: website review, EIN, business plan and prospectus, budget, readiness checklist, trademark packet, grant narrative, and RFP response.</p>
+      <ol class="pipeline" aria-label="Agent pipeline">
+        <li><span class="n" aria-hidden="true">1</span>Website review</li>
+        <li><span class="n" aria-hidden="true">2</span>EIN</li>
+        <li><span class="n" aria-hidden="true">3</span>Plan &amp; forecast</li>
+        <li><span class="n" aria-hidden="true">4</span>Budget</li>
+        <li><span class="n" aria-hidden="true">5</span>Readiness</li>
+        <li><span class="n" aria-hidden="true">6</span>Trademark</li>
+        <li><span class="n" aria-hidden="true">7</span>Narrative &amp; RFP</li>
+      </ol>
       <nav aria-label="Primary">
         <ul>
           <li><a href="index.html" aria-current="page">Grant Agent</a></li>
@@ -26,7 +36,7 @@
 
   <main id="main">
     <h2>Start a grant application run</h2>
-    <p>Fill in what you know — every field except the organization name is optional. The agent reviews your website, looks up (or prepares an application for) your EIN, researches documented pain points, builds a three-year forecast including merchandise, runs a trademark knockout search, prepares a USPTO TEAS filing packet, and writes the business plan, prospectus, and grant narrative.</p>
+    <p class="intro">Fill in what you know — every field except the organization name is optional. The agent reviews your website, looks up (or prepares an application for) your EIN, researches documented pain points, builds a three-year forecast including merchandise, runs a trademark knockout search, prepares a USPTO TEAS filing packet, and writes the business plan, prospectus, and grant narrative.</p>
 
     <div id="form-error" role="alert"></div>
 
@@ -209,11 +219,13 @@
     <section aria-labelledby="progress-h" hidden id="progress-section">
       <h2 id="progress-h">Agent progress</h2>
       <div role="status" aria-live="polite" id="live-status"></div>
+      <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
       <ul class="status-list" id="steps"></ul>
     </section>
 
     <section aria-labelledby="results-h" hidden id="results-section">
       <h2 id="results-h">Results</h2>
+      <div id="dashboard" aria-label="Run summary charts"></div>
       <div id="results"></div>
     </section>
   </main>
@@ -229,6 +241,7 @@
     </div>
   </footer>
 
+  <script src="charts.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
