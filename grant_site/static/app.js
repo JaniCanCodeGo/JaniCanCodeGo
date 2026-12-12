@@ -333,6 +333,14 @@
         tm.teas_application.fees.total_usd + " (" +
         tm.teas_application.fees.classes + " class(es)). File and sign at " +
         "teas.uspto.gov. " + tm.disclaimer);
+      const clinicP = document.createElement("p");
+      clinicP.textContent = "Want a supervised attorney to review and file this for free? ";
+      const clinicA = document.createElement("a");
+      clinicA.href = "trademark-help.html";
+      clinicA.textContent = "Howard University’s trademark clinic and other USPTO-certified law school clinics";
+      clinicP.appendChild(clinicA);
+      clinicP.appendChild(document.createTextNode(" take small-business clients nationwide at no charge."));
+      tmCard.appendChild(clinicP);
     }
 
     // Website accessibility snapshot
